@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creator Empire</title>
+  <style>
+    :root { --pink:#ff4d8d; --cyan:#3ee7c5; --yellow:#ffc857; --ink:#17152b; --panel:#24213d; }
+    *{box-sizing:border-box} body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#17152b;color:white;overflow:hidden;user-select:none}
+    button{font:inherit;color:inherit;cursor:pointer}
+    #app{height:100vh;display:grid;grid-template-rows:72px 1fr 56px;background:radial-gradient(circle at 72% 10%,#34305a 0,#17152b 38%,#100e20 100%)}
+    .topbar{display:flex;align-items:center;gap:14px;padding:10px 18px;border-bottom:1px solid #393552;background:rgba(16,14,32,.94)}
+    .brand{display:flex;align-items:center;gap:10px;width:210px;font-weight:950;letter-spacing:.5px}.brandmark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--pink),#8b5cf6);display:grid;place-items:center;font-size:23px;box-shadow:0 8px 25px #ff4d8d55}
+    .stats{display:flex;gap:8px;flex:1}.stat{min-width:150px;height:48px;border:1px solid #494563;border-radius:12px;background:#24213d;display:flex;align-items:center;gap:10px;padding:7px 12px}.stat-icon{width:34px;height:34px;border-radius:9px;background:#353150;display:grid;place-items:center}.stat strong{display:block;font-size:16px}.stat span{display:block;color:#aaa7be;font-size:10px;text-transform:uppercase}
+    .level{margin-left:auto;text-align:right}.level strong{color:var(--yellow)}
+    .main{min-height:0;display:grid;grid-template-columns:210px 1fr 280px;gap:12px;padding:12px}
+    .left,.right{min-height:0;border-radius:16px;border:1px solid #3a3655;background:rgba(36,33,61,.92);overflow:hidden}.left{display:flex;flex-direction:column}.section-title{height:48px;padding:14px 16px;font-weight:900;border-bottom:1px solid #3a3655}.nav{padding:8px}.nav-item{height:52px;border-radius:11px;padding:8px 10px;margin-bottom:5px;display:flex;align-items:center;gap:11px;color:#bbb8ca;border:1px solid transparent}.nav-item.active{background:linear-gradient(90deg,#ff4d8d22,#ff4d8d08);border-color:#ff4d8d66;color:white}.nav-item .nav-icon{width:34px;height:34px;border-radius:9px;background:#343050;display:grid;place-items:center}.nav-item.active .nav-icon{background:var(--pink)}
+    .stage{position:relative;border-radius:16px;border:1px solid #494563;overflow:hidden;background:linear-gradient(145deg,#38335f,#201d38)}
+    .room-wall{position:absolute;inset:0 0 38% 0;background:linear-gradient(90deg,#252440,#302e50 52%,#252440);border-bottom:12px solid #17162a}.neon{position:absolute;left:7%;top:12%;font-weight:1000;font-size:24px;color:#ff64a1;text-shadow:0 0 12px #ff4d8d}.neon span{color:#62eed1}.window{position:absolute;right:9%;top:12%;width:32%;height:24%;border:8px solid #17162a;border-radius:8px;background:linear-gradient(165deg,#252b67,#8b5cf6 60%,#ff7eb3);box-shadow:0 0 28px #7c69ff44}.window:after{content:"";position:absolute;left:50%;top:0;width:6px;height:100%;background:#17162a}.window:before{content:"";position:absolute;left:0;top:50%;width:100%;height:6px;background:#17162a}
+    .floor{position:absolute;left:-8%;right:-8%;bottom:-10%;height:48%;background:repeating-linear-gradient(90deg,#29263e 0 75px,#302d48 76px 78px);transform:perspective(400px) rotateX(13deg);transform-origin:bottom}.desk{position:absolute;left:18%;bottom:18%;width:58%;height:13%;background:#151527;border:5px solid #4c4968;border-radius:8px;box-shadow:0 16px 20px #0d0c18}.desk:before,.desk:after{content:"";position:absolute;width:20px;height:80px;bottom:-78px;background:#17162a}.desk:before{left:18px}.desk:after{right:18px}
+    .monitor{position:absolute;left:39%;bottom:31%;width:17%;height:22%;background:#090914;border:7px solid #555172;border-radius:8px;box-shadow:0 0 24px #ff4d8d33}.monitor:before{content:"";position:absolute;inset:7%;background:linear-gradient(135deg,#ff4d8d,#9d63ff 55%,#3ee7c5);border-radius:3px}.monitor:after{content:"";position:absolute;width:8%;height:30%;left:46%;bottom:-30%;background:#555172}.keyboard{position:absolute;left:40%;bottom:26%;width:16%;height:5%;background:#0d0d18;border-radius:3px;border:3px solid #555172}.chair{position:absolute;left:35%;bottom:6%;width:13%;height:24%;background:linear-gradient(135deg,#ff4d8d,#9f315c);border:5px solid #20172b;border-radius:20px 20px 8px 8px}.chair:before{content:"";position:absolute;left:42%;bottom:-35%;width:16%;height:38%;background:#151525}.chair:after{content:"";position:absolute;left:-22%;bottom:-43%;width:145%;height:12%;border-radius:50%;background:#151525}.camera{position:absolute;right:15%;bottom:29%;width:11%;height:9%;border:5px solid #555172;border-radius:8px;background:#11111e}.camera:before{content:"";position:absolute;width:28%;aspect-ratio:1;border-radius:50%;background:#67dff5;right:-12%;top:10%;border:4px solid #11111e}.pc{position:absolute;left:22%;bottom:29%;width:11%;height:17%;background:#17172a;border:5px solid #555172;border-radius:8px}.pc:before{content:"";position:absolute;inset:12%;background:radial-gradient(circle,#3ee7c5 0 8%,#26274e 9% 20%,transparent 21%),#111};pc:after{content:"";position:absolute;left:20%;top:20%;width:60%;height:60%;border:3px solid #ff4d8d}.rug{position:absolute;left:29%;bottom:4%;width:38%;height:10%;border-radius:50%;background:#55427688}.plant{position:absolute;right:5%;bottom:18%;width:8%;height:20%;border-bottom:35px solid #9d7044}.plant:before{content:"🌿";font-size:48px;position:absolute;bottom:20px;left:-13px}
+    .toast{position:absolute;left:50%;top:18px;transform:translate(-50%,-100px);background:#17152bea;border:1px solid #5b5875;border-radius:12px;padding:12px 18px;transition:.35s;z-index:5}.toast.show{transform:translate(-50%,0)}
+    .right{padding:10px}.task{padding:12px;border-radius:12px;background:#302d4c;border:1px solid #484563;margin-bottom:8px}.task-head{display:flex;justify-content:space-between;font-size:13px;font-weight:800}.progress{height:7px;border-radius:99px;background:#17152b;overflow:hidden;margin:8px 0}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),#ff85b1);transition:.35s}.task small{color:#aaa7be}.record{margin-top:12px;border-top:1px solid #3a3655;padding-top:12px}.record button{width:100%;height:58px;border:0;border-radius:12px;background:linear-gradient(135deg,#ff4d8d,#b43b74);font-weight:950;font-size:16px;box-shadow:0 10px 25px #ff4d8d33}.record button:disabled{filter:saturate(.3);opacity:.55;cursor:not-allowed}.record-meta{display:flex;justify-content:center;gap:10px;margin-top:8px;color:#aaa7be;font-size:12px}
+    .bottom{border-top:1px solid #393552;background:#141226;display:flex;align-items:center;padding:8px 14px;gap:8px}.bottom button{height:40px;border:1px solid #484563;background:#24213d;border-radius:10px;padding:0 14px}.bottom button.primary{background:var(--pink);border-color:#ff78a8;font-weight:900}.bottom .energy{margin-left:auto;width:220px}.energy-line{height:8px;border-radius:99px;background:#343050;margin-top:5px;overflow:hidden}.energy-line i{display:block;height:100%;background:var(--cyan);transition:.35s}
+    .modal-back{position:absolute;inset:0;z-index:20;background:#0d0b1ccf;display:none;align-items:center;justify-content:center}.modal-back.open{display:flex}.modal{width:min(680px,80%);max-height:82%;overflow:auto;border:1px solid #55516d;border-radius:18px;background:#24213d;box-shadow:0 30px 80px #0008}.modal-head{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid #44415d}.modal-head strong{font-size:18px}.close{width:34px;height:34px;border:0;border-radius:8px;background:#353250}.shop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px}.shop-card{border:1px solid #484563;border-radius:12px;background:#302d4c;padding:12px}.shop-card .emoji{height:58px;border-radius:9px;background:#17152b;display:grid;place-items:center;font-size:34px}.shop-card h3{margin:8px 0 3px;font-size:14px}.shop-card p{margin:0;height:34px;color:#aaa7be;font-size:11px}.shop-card button{width:100%;height:36px;border:0;border-radius8px;border-radius:8px;background:#ff4d8d;font-weight:900;margin-top:8px}.shop-card button.owned{background:#3a3760;color:#aaa7be}
+    .achievement-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}.achievement{display:flex;align-items:center;gap:10px;border:1px solid #484563;border-radius:12px;padding:12px;background:#302d4c}.achievement.locked{filter:grayscale(1);opacity:.55}.badge{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#17152b;font-size:23px}.achievement strong{display:block}.achievement small{color:#aaa7be}
+    @media(max-width:900px){.main{grid-template-columns:70px 1fr 250px}.brand{width:130px}.brand span:last-child{display:none}.nav-item{justify-content:center}.nav-item span:last-child{display:none}.stat{min-width:110px}.shop-grid{grid-template-columns:repeat(2,1fr)}}
+  </style>
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand"><div class="brandmark">▶</div><span>CREATOR EMPIRE</span></div>
+    <div class="stats">
+      <div class="stat"><div class="stat-icon">💵</div><div><strong id="money">Rp 150.000</strong><span>Saldo</span></div></div>
+      <div class="stat"><div class="stat-icon">👥</div><div><strong id="subs">12</strong><span>Subscriber</span></div></div>
+      <div class="stat"><div class="stat-icon">🔥</div><div><strong id="views">0</strong><span>Tontonan</span></div></div>
+    </div>
+    <div class="level"><span>Level</span><strong id="level">1</strong></div>
+  </header>
+  <main class="main">
+    <aside class="left"><div class="section-title">MENU</div><nav class="nav">
+      <div class="nav-item active" data-view="studio"><div class="nav-icon">🏠</div><span>Studio</span></div>
+      <div class="nav-item" data-view="shop"><div class="nav-icon">🛒</div><span>Toko</span></div>
+      <div class="nav-item" data-view="house"><div class="nav-icon">🏡</div><span>Rumah</span></div>
+      <div class="nav-item" data-view="awards"><div class="nav-icon">🏆</div><span>Penghargaan</span></div>
+    </nav></aside>
+    <section class="stage">
+      <div class="room-wall"><div class="neon">GAMER <span>ZONE</span></div><div class="window"></div></div><div class="floor"></div><div class="rug"></div>
+      <div class="pc"></div><div class="desk"></div><div class="monitor"></div><div class="keyboard"></div><div class="chair"></div><div class="camera"></div><div class="plant"></div>
+      <div id="toast" class="toast">Video dipublikasikan!</div>
+      <div id="modalBack" class="modal-back"><div class="modal"><div class="modal-head"><strong id="modalTitle">Toko Peralatan</strong><button class="close" onclick="closeModal()">✕</button></div><div id="modalContent"></div></div></div>
+    </section>
+    <aside class="right"><div class="section-title">MISI HARI INI</div><div style="padding:8px">
+      <div class="task"><div class="task-head"><span>Buat video pertama</span><b id="task1count">0/1</b></div><div class="progress"><i id="task1bar" style="width:0%"></i></div><small>Hadiah: Rp 50.000</small></div>
+      <div class="task"><div class="task-head"><span>Capai 100 subscriber</span><b id="task2count">12/100</b></div><div class="progress"><i id="task2bar" style="width:12%"></i></div><small>Hadiah: Meja Pro</small></div>
+      <div class="task"><div class="task-head"><span>Beli 3 alat</span><b id="task3count">0/3</b></div><div class="progress"><i id="task3bar" style="width:0%"></i></div><small>Hadiah: Rp 100.000</small></div>
+      <div class="record"><button id="recordBtn" onclick="makeVideo()">● BUAT VIDEO</button><div class="record-meta"><span id="duration">Durasi: 10 detik</span><span>•</span><span id="quality">Quality: 30%</span></div></div>
+    </div></aside>
+  </main>
+  <footer class="bottom"><button class="primary" onclick="openShop()">🛒 Beli Peralatan</button><button onclick="openHouse()">🏡 Upgrade Rumah</button><button onclick="openAwards()">🏆 Penghargaan</button><div class="energy">⚡ Energi <strong id="energyText">100/100</strong><div class="energy-line"><i id="energyBar" style="width:100%"></i></div></div></footer>
+</div>
+<script>
+const saveKey='creatorEmpireSave';
+const defaultState={money:150000,subs:12,views:0,level:1,energy:100,videoCount:0,bought:[],awards:[],houseLevel:1};
+let state=Object.assign(defaultState,JSON.parse(localStorage.getItem(saveKey)||'{}'));
+const equipment=[
+ {id:'cam',name:'Kamera 4K',emoji:'📹',price:80000,bonus:12,desc:'Tambah kualitas video'},
+ {id:'mic',name:'Mic Pro',emoji:'🎙️',price:45000,bonus:8,desc:'Audio jernih'},
+ {id:'keyboard',name:'Keyboard RGB',emoji:'⌨️',price:35000,bonus:5,desc:'Gaya streaming'},
+ {id:'mouse',name:'Mouse Gaming',emoji:'🖱️',price:30000,bonus:5,desc:'Kontrol cepat'},
+ {id:'pc',name:'PC Gaming',emoji:'🖥️',price:250000,bonus:25,desc:'Kualitas maksimum'},
+ {id:'chair',name:'Kursi Gaming',emoji:'💺',price:120000,bonus:10,desc:'Terus bisa streaming'},
+ {id:'desk',name:'Meja Gaming',emoji:'🪑',price:90000,bonus:10,desc:'Setup profesional'},
+ {id:'ps5',name:'PlayStation 5',emoji:'🎮',price:350000,bonus:30,desc:'Konten game populer'}
+];
+const houses=[
+ {level:1,name:'Kamar Pemula',emoji:'🛏️',price:0,bonus:'Studio dasar'},
+ {level:2,name:'Studio Nyaman',emoji:'🏠',price:200000,bonus:'+10% viewer'},
+ {level:3,name:'Gaming Loft',emoji:'🏡',price:500000,bonus:'+20% viewer'},
+ {level:4,name:'Creator Mansion',emoji:'🏰',price:1000000,bonus:'+40% viewer'}
+];
+function rupiah(n){return 'Rp '+n.toLocaleString('id-ID')}
+function save(){localStorage.setItem(saveKey,JSON.stringify(state));render()}
+function quality(){let q=30;equipment.forEach(e=>{if(state.bought.includes(e.id))q+=e.bonus});return Math.min(q,100)}
+function render(){
+ document.getElementById('money').textContent=rupiah(state.money);document.getElementById('subs').textContent=state.subs.toLocaleString('id-ID');document.getElementById('views').textContent=state.views.toLocaleString('id-ID');document.getElementById('level').textContent=state.level;document.getElementById('energyText').textContent=state.energy+'/100';document.getElementById('energyBar').style.width=state.energy+'%';document.getElementById('quality').textContent='Quality: '+quality()+'%';
+ let videoPct=Math.min(state.videoCount*100,100),buyCount=state.bought.length,subsPct=Math.min(state.subs,100);document.getElementById('task1count').textContent=Math.min(state.videoCount,1)+'/1';document.getElementById('task1bar').style.width=videoPct+'%';document.getElementById('task2count').textContent=state.subs+'/100';document.getElementById('task2bar').style.width=subsPct+'%';document.getElementById('task3count').textContent=Math.min(buyCount,3)+'/3';document.getElementById('task3bar').style.width=Math.min(buyCount/3*100,100)+'%';document.getElementById('recordBtn').disabled=state.energy<20;
+}
+function closeModal(){document.getElementById('modalBack').classList.remove('open')}
+function openModal(title,html){document.getElementBy('');document.getElementById('modalTitle').textContent=title;document.getElementById('modalContent').innerHTML=html;document.getElementById('modalBack').classList.add('open')}
+function openShop(){let html='<div class="shop-grid">'+equipment.map(e=>{let owned=state.bought.includes(e.id);return `<div class="shop-card"><div class="emoji">${e.emoji}</div><h3>${e.name}</h3><p>${e.desc} · +${e.bonus}%</p><button class="${owned?'owned':''}" ${owned?'disabled':''} onclick="buy('${e.id}')">${owned?'Sudah Dimiliki':rupiah(e.price)}</button></div>`}).join('')+'</div>';openModal('Toko Peralatan',html)}
+function buy(id){let e=equipment.find(x=>x.id===id);if(!e||state.bought.includes(id))return;if(state.money<e.price){toast('Saldo tidak cukup!');return}state.money-=e.price;state.bought.push(id);state.houseLevel=Math.max(state.houseLevel,1);toast(e.name+' dibeli!');save();openShop();checkMission()}
+function openHouse(){let html='<div class="achievement-grid">'+houses.map(h=>{let owned=state.houseLevel>=h.level;return `<div class="achievement ${owned?'':'locked'}"><div class="badge">${h.emoji}</div><div><strong>${h.name}</strong><small>${h.bonus}</small><br><button ${owned?'disabled':''} style="margin-top:6px;border:0;border-radius:7px;padding:6px 10px;background:#ff4d8d" onclick="upgradeHouse(${h.level},${h.price})">${owned?'Dimiliki':rupiah(h.price)}</button></div></div>`}).join('')+'</div>';openModal('Upgrade Rumah',html)}
+function upgradeHouse(level,price){if(state.houseLevel>=level)return;if(state.money<price){toast('Saldo tidak cukup!');return}state.money-=price;state.houseLevel=level;toast(houses.find(h=>h.level===level).name+' dibeli!');save();openHouse()}
+function openAwards(){let defs=[['🎬','Content Starter','Buat video pertama'],['👥','Community Hero','Raih 100 subscriber'],['💻','Tech Collector','Miliki 3 peralatan'],['🌟','Rising Star','Raih 1000 subscriber'],['🏆','Gaming Legend','Raih 5000 subscriber']];let html='<div class="achievement-grid">'+defs.map((a,i)=>{let unlocked=(i===0&&state.videoCount>=1)||(i===1&&state.subs>=100)||(i===2&&state.bought.length>=3)||(i===3&&state.subs>=1000)||(i===4&&state.subs>=5000);if(unlocked&&!state.awards.includes(i))state.awards.push(i);return `<div class="achievement ${unlocked?'':'locked'}"><div class="badge">${a[0]}</div><div><strong>${a[1]}</strong><small>${a[2]}</small></div></div>`}).join('')+'</div>';save();openModal('Penghargaan Gamer',html)}
+function toast(text){let t=document.getElementById('toast');t.textContent=text;t.classList.add('show');clearTimeout(t.timer);t.timer=setTimeout(()=>t.classList.remove('show'),1800)}
+function makeVideo(){if(state.energy<20)return;state.energy-=20;state.videoCount++;
+ let houseBonus=[0,.1,.2,.4][state.houseLevel-1]||0;let base=20+quality()*5;let viewers=Math.round(base*(1+houseBonus)*(.8+Math.random()*0.8));let gained=Math.round(viewers*(.12+quality()/500));state.views+=viewers;state.subs+=gained;state.money+=20000+viewers*8;state.level=1+Math.floor(state.subs/250);
+ toast(`Video naik! +${viewers} tontonan · +${gained} subscriber`);save();checkMission();openVideo();}
+function openVideo(){/* brief highlight in the stage */}
+function checkMission(){if(state.videoCount===1&&!state.awards.includes(5)){state.money+=50000;state.awards.push(5);toast('Misi selesai: Rp 50.000!');save()}if(state.bought.length===3&&!state.awards.includes(6)){state.money+=100000;state.awards.push(6);toast('Misi selesai: Rp 100.000!');save()} }
+document.querySelectorAll('.nav-item').forEach(n=>n.onclick=()=>{document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));n.classList.add('active');if(n.dataset.view==='shop')openShop();if(n.dataset.view==='house')openHouse();if(n.dataset.view==='awards')openAwards();});
+setInterval(()=>{if(state.energy<100){state.energy++;save()}},6000);
+render();
+</script>
+</body>
+</html>
